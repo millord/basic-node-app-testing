@@ -1,10 +1,15 @@
 const express = require("express");
 const app = express();
 const port = 3000;
+const requestRateLimiter = require("./middlewares/rateLimiter");
+const cacheMiddleware = require("./middlewares/caching");
+
+// app.use(requestRateLimiter);
+app.use(cacheMiddleware);
 
 // Define a route for the root URL
 app.get("/", (req, res) => {
-  res.send("Hello World!");
+  res.json({ messsage: "Hello world!" });
 });
 
 // Start the server
